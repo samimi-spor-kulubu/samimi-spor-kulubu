@@ -6,6 +6,7 @@ import {getAllBlogPosts} from '@/lib/services/blog';
 import {PlayIcon} from '@/components/icons';
 import {pageMetadata} from '@/lib/seo';
 import {createPublicClient} from '@/lib/supabase/public';
+import {youtubeEmbedUrl} from '@/lib/youtube';
 
 export const revalidate = 60;
 
@@ -33,6 +34,7 @@ async function getTesisPhotos() {
     .select('id, title_tr, title_en, src')
     .eq('category', 'tesis')
     .eq('active', true)
+    .is('youtube_id', null)
     .order('order_index', {ascending: true});
 
   if (error || !data) {
@@ -41,6 +43,25 @@ async function getTesisPhotos() {
   }
 
   return data;
+}
+
+// First active video in the 'tesis' category plays in the tour hero slot.
+async function getTourVideo(): Promise<string | null> {
+  const supabase = createPublicClient();
+  const {data, error} = await supabase
+    .from('gallery_items')
+    .select('youtube_id')
+    .eq('category', 'tesis')
+    .eq('active', true)
+    .not('youtube_id', 'is', null)
+    .order('order_index', {ascending: true})
+    .limit(1);
+
+  if (error) {
+    console.error('[tesis-turu] Tour video fetch error:', error);
+    return null;
+  }
+  return data?.[0]?.youtube_id ?? null;
 }
 
 export default async function TesisTuruPage({
@@ -57,6 +78,7 @@ export default async function TesisTuruPage({
   const tCommon = await getTranslations('Common');
   const contact = await getContactInfo();
   const tesisPhotos = await getTesisPhotos();
+  const tourVideoId = await getTourVideo();
 
   return (
     <>
@@ -76,16 +98,30 @@ export default async function TesisTuruPage({
       <section className="bg-brand-surface">
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <div className="relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-brand-border bg-zinc-900">
-            <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900" />
-            <div className="relative flex h-full flex-col items-center justify-center gap-4 text-center text-white">
-              <span className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-brand-yellow text-brand-black shadow-lg">
-                <PlayIcon className="h-8 w-8" />
-              </span>
-              <p className="font-heading text-2xl tracking-wider sm:text-3xl">
-                {tVideo('title')}
-              </p>
-              <p className="text-sm text-zinc-300">{tVideo('placeholder')}</p>
-            </div>
+            {tourVideoId ? (
+              <iframe
+                src={youtubeEmbedUrl(tourVideoId)}
+                title={tVideo('title')}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            ) : (
+              <>
+                <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900" />
+                <div className="relative flex h-full flex-col items-center justify-center gap-4 text-center text-white">
+                  <span className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-brand-yellow text-brand-black shadow-lg">
+                    <PlayIcon className="h-8 w-8" />
+                  </span>
+                  <p className="font-heading text-2xl tracking-wider sm:text-3xl">
+                    {tVideo('title')}
+                  </p>
+                  <p className="text-sm text-zinc-300">{tVideo('placeholder')}</p>
+                </div>
+              </>
+            )}
           </div>
           <p className="mt-4 text-center text-sm text-brand-gray">
             {tVideo('caption')}

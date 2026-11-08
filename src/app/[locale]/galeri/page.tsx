@@ -78,8 +78,8 @@ export default async function GaleriPage({
             noResultsLabel={tFilter('noResults')}
             emptyLabel={
               locale === 'en'
-                ? 'No photos yet.'
-                : 'Henüz fotoğraf eklenmedi.'
+                ? 'Nothing here yet.'
+                : 'Henüz fotoğraf ya da video eklenmedi.'
             }
           />
         </div>

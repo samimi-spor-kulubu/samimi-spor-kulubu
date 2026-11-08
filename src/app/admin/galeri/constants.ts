@@ -24,7 +24,7 @@ export type GalleryActionState =
       status: 'error';
       errors?: Partial<
         Record<
-          'photo' | 'category' | 'key' | 'title_tr' | 'title_en' | 'order_index',
+          'photo' | 'youtube' | 'category' | 'key' | 'title_tr' | 'title_en' | 'order_index',
           string
         >
       >;

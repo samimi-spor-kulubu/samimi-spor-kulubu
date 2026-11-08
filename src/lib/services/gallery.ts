@@ -5,6 +5,7 @@ export type LocalizedGalleryItem = {
   id: string;
   key: string;
   src: string | null;
+  youtubeId: string | null;
   category: string;
   title: string;
   order_index: number;
@@ -30,7 +31,7 @@ export async function getAllGalleryItems(
   const supabase = createPublicClient();
   const {data, error} = await supabase
     .from('gallery_items')
-    .select('id, key, src, category, title_tr, title_en, order_index')
+    .select('id, key, src, youtube_id, category, title_tr, title_en, order_index')
     .eq('active', true)
     .order('order_index', {ascending: true});
 
@@ -43,6 +44,7 @@ export async function getAllGalleryItems(
     id: row.id,
     key: row.key,
     src: row.src,
+    youtubeId: row.youtube_id,
     category: row.category,
     title: pickTitle(row.title_tr, row.title_en, locale),
     order_index: row.order_index

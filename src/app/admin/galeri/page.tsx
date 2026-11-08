@@ -40,28 +40,28 @@ export default async function GaleriAdminPage({
             GALERİ
           </h1>
           <p className="mt-2 text-sm text-brand-gray">
-            Sitede gösterilen fotoğrafları buradan yönet.
+            Sitede gösterilen fotoğraf ve videoları buradan yönet.
           </p>
         </div>
         <Link
           href="/admin/galeri/yeni"
           className="inline-flex h-11 items-center justify-center rounded-full bg-brand-yellow px-6 text-sm font-semibold text-brand-black transition-colors hover:bg-brand-yellow-dark"
         >
-          + Yeni Fotoğraf Yükle
+          + Yeni Fotoğraf / Video
         </Link>
       </header>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <GalleryFilter current={current} />
         <p className="text-xs text-brand-gray">
-          {items.length} fotoğraf gösteriliyor
+          {items.length} kayıt gösteriliyor
         </p>
       </div>
 
       {items.length === 0 ? (
         <div className="rounded-2xl border-2 border-dashed border-brand-border bg-white p-12 text-center">
           <p className="text-base text-brand-gray">
-            {current ? 'Bu kategoride fotoğraf yok.' : 'Henüz fotoğraf yok.'}
+            {current ? 'Bu kategoride kayıt yok.' : 'Henüz kayıt yok.'}
           </p>
         </div>
       ) : (
@@ -71,6 +71,7 @@ export default async function GaleriAdminPage({
               key={it.id}
               id={it.id}
               src={it.src}
+              youtubeId={it.youtube_id}
               category={it.category}
               titleTr={it.title_tr}
               orderIndex={it.order_index}

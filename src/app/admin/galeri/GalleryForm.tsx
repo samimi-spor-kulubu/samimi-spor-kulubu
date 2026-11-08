@@ -25,6 +25,7 @@ export type GalleryFormValues = {
   order_index?: number;
   active?: boolean;
   existingSrc?: string | null;
+  youtubeUrl?: string;
 };
 
 export function GalleryForm({
@@ -54,6 +55,8 @@ export function GalleryForm({
     initial?.existingSrc ?? null
   );
   const [previewIsNew, setPreviewIsNew] = useState(false);
+  const [youtube, setYoutube] = useState(initial?.youtubeUrl ?? '');
+  const isVideo = youtube.trim().length > 0;
 
   const onFileChange: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     const file = e.target.files?.[0];
@@ -80,11 +83,40 @@ export function GalleryForm({
 
       <div className="rounded-2xl border-2 border-brand-border bg-white p-5 sm:p-6">
         <Label
+          htmlFor="youtube"
+          className="text-sm font-semibold text-brand-black"
+        >
+          YouTube linki (video eklemek için)
+        </Label>
+        <Input
+          id="youtube"
+          name="youtube"
+          value={youtube}
+          onChange={(e) => setYoutube(e.target.value)}
+          placeholder="https://www.youtube.com/watch?v=…"
+          aria-invalid={errors.youtube ? true : undefined}
+          aria-describedby="youtube-hint"
+          className="mt-2"
+        />
+        <p id="youtube-hint" className="mt-1 text-xs text-brand-gray">
+          Video için linki yapıştır; fotoğraf yüklemene gerek yok. Videoyu
+          YouTube&apos;a &quot;Listelenmemiş&quot; olarak yüklersen yalnızca
+          sitede görünür.
+        </p>
+        {errors.youtube && (
+          <p className="mt-1 text-xs text-red-600" role="alert">
+            {errors.youtube}
+          </p>
+        )}
+
+        <div className="my-5 border-t border-brand-border" />
+
+        <Label
           htmlFor="photo"
           className="text-sm font-semibold text-brand-black"
         >
           Fotoğraf{' '}
-          {photoRequired && (
+          {photoRequired && !isVideo && (
             <span className="text-brand-amber" aria-hidden="true">
               *
             </span>
@@ -112,8 +144,8 @@ export function GalleryForm({
             name="photo"
             accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
             onChange={onFileChange}
-            required={photoRequired}
-            aria-required={photoRequired || undefined}
+            required={photoRequired && !isVideo}
+            aria-required={(photoRequired && !isVideo) || undefined}
             aria-invalid={errors.photo ? true : undefined}
             aria-describedby={errors.photo ? 'photo-error' : undefined}
             className="block w-full text-sm text-brand-black file:mr-3 file:rounded-full file:border-0 file:bg-brand-yellow file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-black hover:file:bg-brand-yellow-dark"

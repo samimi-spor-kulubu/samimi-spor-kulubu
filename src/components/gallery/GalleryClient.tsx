@@ -6,6 +6,7 @@ import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 
 import type {LocalizedGalleryItem} from '@/lib/services/gallery';
+import {youtubeEmbedUrl, youtubeThumbnail} from '@/lib/youtube';
 
 export type GalleryCategoryOption = {
   slug: string;
@@ -101,10 +102,20 @@ export function GalleryClient({
               key={item.id}
               type="button"
               onClick={() => setOpenIndex(idx)}
-              aria-label={item.title || 'Fotoğraf'}
+              aria-label={item.title || (item.youtubeId ? 'Video' : 'Fotoğraf')}
               className="group relative aspect-square overflow-hidden rounded-2xl border-2 border-brand-border bg-zinc-200 dark:bg-zinc-800 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-brand-yellow hover:shadow-lg active:scale-[0.97] active:border-brand-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow"
             >
               <PlaceholderOrImage item={item} />
+              {item.youtubeId && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-yellow text-lg text-brand-black shadow-lg">
+                    ▶
+                  </span>
+                </span>
+              )}
               {item.title && (
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3 text-left text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
                   {item.title}
@@ -164,6 +175,17 @@ function FilterPill({
 }
 
 function PlaceholderOrImage({item}: {item: LocalizedGalleryItem}) {
+  if (!item.src && item.youtubeId) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={youtubeThumbnail(item.youtubeId)}
+        alt={item.title || ''}
+        loading="lazy"
+        className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+      />
+    );
+  }
   if (item.src) {
     return (
       <Image
@@ -270,7 +292,17 @@ function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-zinc-800">
-          {item.src ? (
+          {item.youtubeId ? (
+            <iframe
+              key={item.youtubeId}
+              src={youtubeEmbedUrl(item.youtubeId)}
+              title={title || 'Video'}
+              className="absolute inset-0 h-full w-full"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          ) : item.src ? (
             <Image
               src={item.src}
               alt={title}

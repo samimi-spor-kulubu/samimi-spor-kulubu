@@ -9,6 +9,7 @@ import {
   deleteGalleryImage,
   uploadGalleryImage
 } from '@/lib/storage/gallery';
+import {parseYouTubeId} from '@/lib/youtube';
 import type {GalleryItemInsert} from '@/types/database';
 
 import {GALLERY_CATEGORIES, type GalleryActionState} from './constants';
@@ -18,6 +19,7 @@ function readBaseFields(formData: FormData) {
   return {
     key: get('key'),
     category: get('category'),
+    youtube: get('youtube'),
     title_tr: get('title_tr'),
     title_en: get('title_en'),
     order_index: get('order_index'),
@@ -39,6 +41,9 @@ function validateBase(
   ) {
     errors.category = 'Geçersiz kategori.';
   }
+  if (fields.youtube && !parseYouTubeId(fields.youtube)) {
+    errors.youtube = 'Geçerli bir YouTube linki değil.';
+  }
   if (fields.order_index && Number.isNaN(Number(fields.order_index))) {
     errors.order_index = 'Sıra bir sayı olmalı.';
   }
@@ -49,6 +54,8 @@ function revalidateAll() {
   revalidatePath('/admin/galeri');
   revalidatePath('/tr/galeri');
   revalidatePath('/en/galeri');
+  revalidatePath('/tr/tesis-turu');
+  revalidatePath('/en/tesis-turu');
 }
 
 export async function createGalleryItem(
@@ -58,37 +65,46 @@ export async function createGalleryItem(
   const fields = readBaseFields(formData);
   const errors = validateBase(fields);
 
+  const youtubeId = fields.youtube ? parseYouTubeId(fields.youtube) : null;
   const photo = formData.get('photo');
-  if (!(photo instanceof File) || photo.size === 0) {
-    errors.photo = 'Görsel zorunlu.';
+  const hasPhoto = photo instanceof File && photo.size > 0;
+  if (!hasPhoto && !youtubeId && !errors.youtube) {
+    errors.photo = 'Fotoğraf yükle ya da YouTube linki yapıştır.';
   }
 
   if (Object.keys(errors).length > 0) {
     return {status: 'error', errors};
   }
 
-  // Upload first — if it fails we never touch the DB.
+  // Video rows never carry a photo. For photos: upload first — if it
+  // fails we never touch the DB.
   let uploadedUrl = '';
-  try {
-    const result = await uploadGalleryImage(photo as File);
-    uploadedUrl = result.url;
-  } catch (err) {
-    return {
-      status: 'error',
-      errors: {
-        photo: err instanceof Error ? err.message : 'Görsel yüklenemedi.'
-      }
-    };
+  if (!youtubeId && hasPhoto) {
+    try {
+      const result = await uploadGalleryImage(photo as File);
+      uploadedUrl = result.url;
+    } catch (err) {
+      return {
+        status: 'error',
+        errors: {
+          photo: err instanceof Error ? err.message : 'Görsel yüklenemedi.'
+        }
+      };
+    }
   }
 
   const key =
     fields.key ||
-    slugify(fields.title_tr || (photo as File).name) ||
+    slugify(
+      fields.title_tr || (hasPhoto ? (photo as File).name : '') || ''
+    ) ||
+    (youtubeId ? `video-${youtubeId.toLowerCase()}` : '') ||
     `gallery-${Date.now()}`;
 
   const row: GalleryItemInsert = {
     key,
-    src: uploadedUrl,
+    src: youtubeId ? null : uploadedUrl,
+    youtube_id: youtubeId,
     category: fields.category,
     title_tr: fields.title_tr || null,
     title_en: fields.title_en || null,
@@ -101,7 +117,7 @@ export async function createGalleryItem(
 
   if (error) {
     // Roll the uploaded file back to keep storage consistent.
-    await deleteGalleryImage(uploadedUrl);
+    if (uploadedUrl) await deleteGalleryImage(uploadedUrl);
     console.error('[admin.galeri.createGalleryItem]', error);
     return {status: 'error', serverError: error.message};
   }
@@ -136,10 +152,13 @@ export async function updateGalleryItem(
     };
   }
 
+  const youtubeId = fields.youtube ? parseYouTubeId(fields.youtube) : null;
+
   // If a new file was provided, upload it and remove the old one.
-  let nextSrc: string | null = existing.src;
+  // (Ignored when the item is a video.)
+  let nextSrc: string | null = youtubeId ? null : existing.src;
   const photo = formData.get('photo');
-  if (photo instanceof File && photo.size > 0) {
+  if (!youtubeId && photo instanceof File && photo.size > 0) {
     try {
       const result = await uploadGalleryImage(photo);
       // Best-effort cleanup; failures are logged but don't abort.
@@ -155,6 +174,16 @@ export async function updateGalleryItem(
     }
   }
 
+  // A video link replaces the photo; a video item without a link and
+  // without a photo would be empty.
+  if (youtubeId && existing.src) await deleteGalleryImage(existing.src);
+  if (!youtubeId && !nextSrc) {
+    return {
+      status: 'error',
+      errors: {photo: 'Fotoğraf yükle ya da YouTube linki yapıştır.'}
+    };
+  }
+
   const key = fields.key || existing.key;
 
   const {error: updErr} = await admin
@@ -162,6 +191,7 @@ export async function updateGalleryItem(
     .update({
       key,
       src: nextSrc,
+      youtube_id: youtubeId,
       category: fields.category,
       title_tr: fields.title_tr || null,
       title_en: fields.title_en || null,
@@ -192,7 +222,7 @@ export async function deleteGalleryItem(id: string): Promise<void> {
   const {error} = await admin.from('gallery_items').delete().eq('id', id);
   if (error) {
     console.error('[admin.galeri.deleteGalleryItem]', error);
-    throw new Error('Fotoğraf silinemedi.');
+    throw new Error('Kayıt silinemedi.');
   }
 
   if (row?.src) {

@@ -17,14 +17,14 @@ export default function GaleriYeniPage() {
 
       <header>
         <h1 className="font-heading text-3xl tracking-wider text-brand-black sm:text-4xl">
-          YENİ FOTOĞRAF
+          YENİ FOTOĞRAF / VİDEO
         </h1>
         <p className="mt-2 text-sm text-brand-gray">
-          Bir görsel seç ve kategori belirle. En fazla 5 MB.
+          Fotoğraf için görsel seç (en fazla 5 MB), video için YouTube linkini yapıştır. Sonra kategori belirle.
         </p>
       </header>
 
-      <GalleryForm action={createGalleryItem} submitLabel="Yükle ve Kaydet" photoRequired />
+      <GalleryForm action={createGalleryItem} submitLabel="Kaydet" photoRequired />
     </div>
   );
 }

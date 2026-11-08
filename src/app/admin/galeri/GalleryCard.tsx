@@ -17,12 +17,15 @@ import {
 } from '@/components/ui/dialog';
 import {Switch} from '@/components/ui/switch';
 
+import {youtubeThumbnail} from '@/lib/youtube';
+
 import {deleteGalleryItem, toggleActive} from './actions';
 import {CATEGORY_LABELS_TR, type GalleryCategory} from './constants';
 
 export function GalleryCard({
   id,
   src,
+  youtubeId,
   category,
   titleTr,
   orderIndex,
@@ -30,6 +33,7 @@ export function GalleryCard({
 }: {
   id: string;
   src: string | null;
+  youtubeId: string | null;
   category: string;
   titleTr: string | null;
   orderIndex: number;
@@ -65,11 +69,11 @@ export function GalleryCard({
       }
     >
       <div className="relative aspect-square w-full overflow-hidden bg-zinc-200">
-        {src ? (
+        {src || youtubeId ? (
           // Native img keeps the admin grid simple — Next/Image is overkill here.
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={src}
+            src={src ?? youtubeThumbnail(youtubeId as string)}
             alt={titleTr ?? categoryLabel}
             className="h-full w-full object-cover"
           />
@@ -81,6 +85,11 @@ export function GalleryCard({
         <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-brand-yellow px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-brand-black">
           {categoryLabel}
         </span>
+        {youtubeId && (
+          <span className="absolute bottom-2 left-2 inline-flex items-center rounded-full bg-zinc-900/85 px-2.5 py-0.5 text-xs font-semibold text-white">
+            ▶ Video
+          </span>
+        )}
         {!active && (
           <span className="absolute right-2 top-2 inline-flex items-center rounded-full bg-zinc-900/85 px-2.5 py-0.5 text-xs font-semibold text-white">
             Pasif
@@ -135,10 +144,12 @@ export function GalleryCard({
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Fotoğrafı sil?</DialogTitle>
+                <DialogTitle>{youtubeId ? 'Videoyu sil?' : 'Fotoğrafı sil?'}</DialogTitle>
                 <DialogDescription>
-                  Bu işlem geri alınamaz. Hem veritabanından hem de depodan
-                  silinecek.
+                  Bu işlem geri alınamaz.{' '}
+                  {youtubeId
+                    ? 'Video yalnızca siteden kaldırılır, YouTube\'daki video silinmez.'
+                    : 'Hem veritabanından hem de depodan silinecek.'}
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>

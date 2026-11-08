@@ -95,6 +95,7 @@ export type GalleryItem = {
   id: string;
   key: string;
   src: string | null;
+  youtube_id: string | null;
   category: string;
   title_tr: string | null;
   title_en: string | null;

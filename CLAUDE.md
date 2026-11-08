@@ -69,3 +69,19 @@ Proje sahibinin teknik bilgisi az. Bu yüzden:
 - Jargondan kaçın; gerekiyorsa kısa Türkçe açıklama ekle.
 - Birden fazla seçenek sunma — en iyi olanı öner ve uygula.
 - Komutları kopyala-yapıştır şeklinde hazır ver.
+
+## Video Özelliği (YouTube linki) — Durum: 2026-11-08
+
+**Durum: CANLIYA ALINDI (kullanıcı onayıyla, `main`'e birleştirildi), ama gerçek videoyla HİÇ DENENMEDİ.** Video eklenmediği sürece sitede görünür bir değişiklik yok. Kullanıcı kararı: kendi videomuzu ekleyip deneriz, hata çıkarsa o zaman düzeltiriz.
+
+- **Dal:** `video-galeri` → `main`.
+- **Veritabanı:** `supabase/migrations/0011_gallery_youtube_video.sql` Samimi Supabase projesinde (`ddkxfkmliytnufgnwxdo`) ÇALIŞTIRILDI ve doğrulandı (`gallery_items.youtube_id` sütunu canlıda var, mevcut fotoğraflarda boş). Dikkat: ProMath projesi (`bsehxlcfyzcfdilbofma`) ayrı; SQL'i yanlış projeye yapıştırma.
+- **Nasıl çalışır:** Admin > Galeri > "+ Yeni Fotoğraf / Video" formunda YouTube linki yapıştırılır (watch?v=, youtu.be, shorts, embed kabul; geçersiz link reddedilir). Video satırında `src` boş, `youtube_id` dolu. Küçük resim `i.ytimg.com`, oynatıcı `youtube-nocookie.com` (CSP `frame-src` `next.config.ts`'de genişletildi).
+- **Görünüm:** Galeri ızgarasında ▶ simgeli kutu, tıklayınca pencerede oynar. Tesis Turu sayfasında "tesis" kategorisindeki ilk aktif video üstteki video alanında oynar; yoksa eski görünüm.
+- **Ana dosyalar:** `src/lib/youtube.ts` (link ayrıştırma), `src/app/admin/galeri/*` (form/aksiyonlar), `src/components/gallery/GalleryClient.tsx`, `src/lib/services/gallery.ts`, `src/app/[locale]/galeri/page.tsx`, `src/app/[locale]/tesis-turu/page.tsx`.
+- **Test edilenler:** `tsc` temiz, eslint 0 hata, `npm run build` başarılı, link ayrıştırıcı 17 durumla test edildi. **Test EDİLMEYENLER:** gerçek bir videoyla admin'den ekleme, galeri/Tesis Turu'nda oynatma, CSP'nin gerçek tarayıcıda YouTube'u engellemediği.
+
+### Sıradaki adımlar (sırayla)
+1. (Yapıldı) Commit + `main`'e birleştirme + push.
+3. Canlıda admin > Galeri'den kendi YouTube linkimizi ekle; galeride ve (tesis kategorisiyse) Tesis Turu'nda göründüğünü ve oynadığını kontrol et. Tarayıcı konsolunda CSP hatası var mı bak.
+4. Hata çıkarsa canlıda düzelt. Geri alma: videoyu admin'den sil/pasif yap; kod geri alınacaksa dalı geri al, sütunun kalması zararsızdır.
