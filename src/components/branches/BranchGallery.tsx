@@ -15,6 +15,14 @@ const BRANCH_TO_GALLERY: Record<string, string> = {
 
 const MAX_PHOTOS = 8;
 
+/** Photos per row (sm+): fill the row for 1–3 photos, 4 per row otherwise. */
+const COLS: Record<number, string> = {
+  1: 'sm:grid-cols-1 sm:max-w-xs',
+  2: 'sm:grid-cols-2 sm:max-w-md',
+  3: 'sm:grid-cols-3 sm:max-w-3xl',
+  4: 'sm:grid-cols-4'
+};
+
 /**
  * Photos of one branch, taken from the same gallery table that /galeri
  * uses. Renders nothing when the branch has no photos (e.g. Kort Tenisi).
@@ -40,11 +48,13 @@ export async function BranchGallery({
   if (photos.length === 0) return null;
 
   return (
-    <div className="mt-10">
+    <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
       <h2 className="font-heading text-2xl tracking-wider text-brand-black dark:text-white">
         {title}
       </h2>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      <div
+        className={`mt-4 grid grid-cols-2 gap-3 sm:gap-4 ${COLS[Math.min(photos.length, 4)]}`}
+      >
         {photos.map((p) => (
           <div
             key={p.id}
@@ -55,7 +65,7 @@ export async function BranchGallery({
               alt={p.title || ''}
               fill
               loading="lazy"
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 200px"
+              sizes="(max-width: 640px) 50vw, 280px"
               className="object-cover object-center"
             />
           </div>

@@ -159,14 +159,6 @@ export default async function BranchDetailPage({
               </div>
             )}
 
-            {/* Branch photos */}
-            <BranchGallery
-              branchSlug={branch.slug}
-              locale={locale}
-              title={tDetail('photosLabel')}
-              allLabel={tDetail('allPhotosLink')}
-            />
-
             {/* Pilates prices */}
             {branch.women_only && (
               <div className="mt-10 overflow-hidden rounded-2xl border-2 border-brand-border bg-brand-surface">
@@ -228,6 +220,13 @@ export default async function BranchDetailPage({
             </div>
           </aside>
         </div>
+        {/* Branch photos — full width, below the two columns */}
+        <BranchGallery
+          branchSlug={branch.slug}
+          locale={locale}
+          title={tDetail('photosLabel')}
+          allLabel={tDetail('allPhotosLink')}
+        />
       </section>
 
       {/* BOTTOM CTA */}
