@@ -37,6 +37,7 @@ export default async function HakkimizdaPage({
   const tHero = await getTranslations('About.hero');
   const tStory = await getTranslations('About.story');
   const tValues = await getTranslations('About.values');
+  const tMV = await getTranslations('About.missionVision');
   const tLocation = await getTranslations('About.location');
   const tCta = await getTranslations('About.cta');
   const tCommon = await getTranslations('Common');
@@ -86,6 +87,25 @@ export default async function HakkimizdaPage({
               </p>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* MISSION & VISION */}
+      <section className="bg-white dark:bg-zinc-900">
+        <div className="mx-auto grid max-w-5xl gap-6 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-2 lg:px-8">
+          {(['mission', 'vision'] as const).map((k) => (
+            <div
+              key={k}
+              className="rounded-2xl border-2 border-brand-border bg-brand-surface p-6 sm:p-8"
+            >
+              <h2 className="font-heading text-3xl tracking-wider text-brand-black dark:text-white sm:text-4xl">
+                {tMV(`${k}.title`)}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-brand-gray sm:text-lg">
+                {tMV(`${k}.text`)}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 

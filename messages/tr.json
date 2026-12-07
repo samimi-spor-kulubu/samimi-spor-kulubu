@@ -95,8 +95,8 @@
           "text": "Ankara'nın merkezinde, kolay ulaşılabilir bir konumda."
         },
         "hours": {
-          "title": "Geniş Saatler",
-          "text": "Hafta içi ve hafta sonu 12:00–23:00 arası açık."
+          "title": "Çalışma Saatleri",
+          "text": "Her gün 12:00–23:00 arası açık."
         }
       }
     },
@@ -153,6 +153,8 @@
       "scheduleLabel": "Program",
       "instructorLabel": "Eğitmen",
       "featuresLabel": "Öne çıkan özellikler",
+      "photosLabel": "Fotoğraflar",
+      "allPhotosLink": "Tüm galeriyi gör",
       "infoBoxTitle": "Bu Branşa Katıl",
       "bookButton": "WhatsApp'tan Yazın",
       "freeTrialBadge": "✨ İlk Deneme Seansı ÜCRETSİZ",
@@ -380,6 +382,16 @@
         "Samimi Spor Kulübü 2024 yılında kuruldu, 2025 yılında faaliyete geçti. Spora gönül vermiş şampiyon hocalar tarafından, genç nesillere spor kültürünü aşılamak amacıyla açıldı."
       ]
     },
+    "missionVision": {
+      "mission": {
+        "title": "MİSYONUMUZ",
+        "text": "Çocuklardan yetişkinlere, ailelerden bayanlara herkesin kendini güvende ve değerli hissettiği samimi bir ortamda spor yapmasını sağlamak. Şampiyon ve uzman eğitmenlerimizle disiplin, saygı ve dürüstlük gibi evrensel ahlaki değerleri sporla birlikte yaşatarak genç nesillere spor kültürünü kazandırmak."
+      },
+      "vision": {
+        "title": "VİZYONUMUZ",
+        "text": "Ankara'da samimiyeti, güvenilirliği ve eğitim kalitesiyle tanınan; sporcuyu yalnızca bedenen değil karakter olarak da yetiştiren, ailelerin gönül rahatlığıyla emanet ettiği örnek bir spor kulübü olmak."
+      }
+    },
     "values": {
       "title": "DEĞERLERİMİZ",
       "subtitle": "Bizi biz yapan üç temel.",
@@ -563,7 +575,20 @@
   "Prices": {
     "seoDescription": "Samimi Spor Kulübü Ankara Reformer Pilates fiyatları: 4, 3 ve 2 kişilik grup ile özel ders paketleri.",
     "title": "FİYATLAR",
-    "subtitle": "Reformer Pilates paket fiyatlarımız."
+    "subtitle": "Aylık eğitim ücretlerimiz ve Reformer Pilates paket fiyatlarımız.",
+    "monthly": {
+      "title": "AYLIK EĞİTİM ÜCRET LİSTESİ",
+      "branch": "Spor Branşı",
+      "fee": "Aylık Ücret",
+      "rows": {
+        "taekwondo": "Taekwondo",
+        "boxing": "Boks",
+        "kickboxing": "Kick Boks",
+        "archery": "Geleneksel Okçuluk",
+        "gymnastics": "Jimnastik"
+      },
+      "note": "Belirtilen ücretler Ocak 2027 itibarıyla geçerlidir."
+    }
   },
   "Faq": {
     "seoDescription": "Samimi Spor Kulübü Ankara SSS: üyelik, deneme dersi, Reformer Pilates fiyatları, ekipman ve tesis hakkında merak ettiklerinin cevapları burada.",

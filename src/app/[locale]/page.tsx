@@ -82,7 +82,13 @@ export default async function Home({
       {/* HERO */}
       <section className="relative overflow-hidden bg-background">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <p className="font-heading text-base tracking-widest text-brand-gray sm:text-lg text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-amblem.png"
+            alt="Samimi Spor Kulübü logosu"
+            className="mx-auto mb-5 h-24 w-auto rounded-xl bg-white p-2 shadow-lg sm:h-32"
+          />
+          <p className="font-heading text-2xl tracking-widest text-brand-gray sm:text-4xl text-center">
             {t.rich('hero.subtitle', {
               yellow: (chunks) => (
                 <span className="gold-shimmer">{chunks}</span>

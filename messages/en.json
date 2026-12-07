@@ -95,7 +95,7 @@
           "text": "Centrally located in Ankara, easy to reach by car or public transport."
         },
         "hours": {
-          "title": "Wide Opening Hours",
+          "title": "Opening Hours",
           "text": "Open every day, 12:00–23:00."
         }
       }
@@ -153,6 +153,8 @@
       "scheduleLabel": "Schedule",
       "instructorLabel": "Trainer",
       "featuresLabel": "Highlights",
+      "photosLabel": "Photos",
+      "allPhotosLink": "See the full gallery",
       "infoBoxTitle": "Join This Class",
       "bookButton": "Book via WhatsApp",
       "freeTrialBadge": "✨ First Trial Session FREE",
@@ -384,6 +386,16 @@
         "Samimi Sports Club was founded in 2024 and began operations in 2025. It was established by champion coaches devoted to sports, with the mission of instilling sports culture in younger generations."
       ]
     },
+    "missionVision": {
+      "mission": {
+        "title": "OUR MISSION",
+        "text": "To let everyone, from children to adults, families to women, practise sport in a sincere environment where they feel safe and valued. With our champion and expert coaches, to pass on sports culture to younger generations while living universal moral values such as discipline, respect and honesty."
+      },
+      "vision": {
+        "title": "OUR VISION",
+        "text": "To be a model sports club in Ankara, known for sincerity, trustworthiness and quality of training, that develops athletes in character as well as body, and that families entrust their children to with peace of mind."
+      }
+    },
     "values": {
       "title": "OUR VALUES",
       "subtitle": "Three principles that make us who we are.",
@@ -567,7 +579,20 @@
   "Prices": {
     "seoDescription": "Samimi Sports Club Ankara Reformer Pilates prices: group of 4, 3 and 2 packages and private lessons.",
     "title": "PRICES",
-    "subtitle": "Our Reformer Pilates package prices."
+    "subtitle": "Our monthly training fees and Reformer Pilates package prices.",
+    "monthly": {
+      "title": "MONTHLY TRAINING FEES",
+      "branch": "Sport",
+      "fee": "Monthly fee",
+      "rows": {
+        "taekwondo": "Taekwondo",
+        "boxing": "Boxing",
+        "kickboxing": "Kickboxing",
+        "archery": "Traditional Archery",
+        "gymnastics": "Gymnastics"
+      },
+      "note": "Prices listed are valid as of January 2027."
+    }
   },
   "Faq": {
     "seoDescription": "FAQs about Samimi Sports Club Ankara: membership, trial classes, reformer pilates prices, equipment and facility. Quick answers to common questions.",

@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {MonthlyFees} from '@/components/branches/MonthlyFees';
 import {PilatesPrices} from '@/components/branches/PilatesPrices';
 import {getContactInfo, whatsAppUrl} from '@/lib/services/contact';
 import {pageMetadata} from '@/lib/seo';
@@ -46,6 +47,9 @@ export default async function FiyatlarPage({
       <section className="bg-brand-surface">
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="overflow-hidden rounded-2xl border-2 border-brand-border bg-white dark:bg-zinc-900">
+            <MonthlyFees className="p-6 sm:p-8" />
+          </div>
+          <div className="mt-8 overflow-hidden rounded-2xl border-2 border-brand-border bg-white dark:bg-zinc-900">
             <PilatesPrices as="h2" className="p-6 sm:p-8" />
           </div>
         </div>

@@ -4,6 +4,7 @@ import {notFound} from 'next/navigation';
 import {Link} from '@/i18n/navigation';
 import {getContactInfo, whatsAppUrl} from '@/lib/services/contact';
 import {PilatesPrices} from '@/components/branches/PilatesPrices';
+import {BranchGallery} from '@/components/branches/BranchGallery';
 import {pageMetadata, serviceJsonLd} from '@/lib/seo';
 import {
   getAllBranchSlugs,
@@ -157,6 +158,14 @@ export default async function BranchDetailPage({
                 </p>
               </div>
             )}
+
+            {/* Branch photos */}
+            <BranchGallery
+              branchSlug={branch.slug}
+              locale={locale}
+              title={tDetail('photosLabel')}
+              allLabel={tDetail('allPhotosLink')}
+            />
 
             {/* Pilates prices */}
             {branch.women_only && (
